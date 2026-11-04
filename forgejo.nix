@@ -194,12 +194,12 @@ in
           ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
           REQUIRE_SIGNIN_VIEW = false;
           ENABLE_NOTIFY_MAIL = false;
-          # Zitadel is the only identity source: no local passwords exist,
-          # so the username/password form is dead weight on the sign-in
-          # page. This leaves just the "Sign in with zitadel" button.
-          # ENABLE_BASIC_AUTHENTICATION stays untouched — git-over-https
-          # token auth must keep working.
-          ENABLE_PASSWORD_SIGNIN_FORM = false;
+          # Zitadel is the only identity source and local passwords do not
+          # exist. ENABLE_INTERNAL_SIGNIN = false removes the username and
+          # password form from the sign-in page and leaves only the SSO
+          # button.
+          # ENABLE_BASIC_AUTHENTICATION is left at its default, because
+          # git over HTTPS authenticates with access tokens through it.
           ENABLE_INTERNAL_SIGNIN = false;
         };
 
