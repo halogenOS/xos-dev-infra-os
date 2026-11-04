@@ -27,11 +27,12 @@ let
     resvg --width 180 ${./logo.svg} "$img/apple-touch-icon.png"
   '';
 
-  # Upstream's list as of forgejo-lts 15.0.x, kept so enabling ours does not
-  # silently drop the accessibility themes: THEMES is a plain replacement, not
-  # a merge. Refresh it if a Forgejo upgrade adds themes. DEFAULT_THEME is not
-  # validated against it (modules/setting/ui.go just ini-maps both), but THEMES
-  # is what lets a signed-in user pick a theme at all.
+  # THEMES replaces the built-in list of themes. The built-in themes are
+  # listed here so that users can still select them next to ours, including
+  # the accessibility themes. themeListCheck fails the build when this list
+  # and the themes shipped by the Forgejo package differ. DEFAULT_THEME is not
+  # validated against it (modules/setting/ui.go just ini-maps both), but
+  # THEMES is what lets a signed-in user pick a theme at all.
   upstreamThemes = [
     "forgejo-auto"
     "forgejo-light"
@@ -46,8 +47,23 @@ let
     "forgejo-light-tritanopia"
     "forgejo-dark-tritanopia"
   ];
+
+  themeListCheck =
+    pkgs.runCommand "forgejo-theme-list-check" { nativeBuildInputs = [ pkgs.diffutils ]; }
+      ''
+        ls ${config.services.forgejo.package.data}/public/assets/css \
+          | sed -n 's/^theme-\(.*\)\.css$/\1/p' | sort > shipped
+        printf '%s\n' ${lib.escapeShellArgs upstreamThemes} | sort > listed
+        if ! diff -u listed shipped; then
+          echo "upstreamThemes in branding/default.nix differs from the themes shipped by Forgejo" >&2
+          exit 1
+        fi
+        touch $out
+      '';
 in
 {
+  system.checks = [ themeListCheck ];
+
   # Forgejo only ever reads custom/public, so the whole subtree can be a store
   # symlink — which also means a rebuild replaces every asset atomically and
   # leaves nothing stale behind. custom/conf, which holds the generated

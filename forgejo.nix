@@ -74,8 +74,8 @@ let
       existing_id="''${oauth_ids[0]:-}"
 
       # KNOWN EXPOSURE: `--secret` is the only channel forgejo's CLI
-      # offers for the client secret (verified against forgejo-lts 15.0.3
-      # `admin auth add-oauth --help`: no file, stdin or env alternative),
+      # offers for the client secret (`admin auth add-oauth --help` of
+      # forgejo 17.0.1 shows only the `--secret` flag for it),
       # so for the duration of this command the value is readable by any
       # local unprivileged user in /proc/<pid>/cmdline. Everything up to
       # here keeps it off argv; this last hop cannot, short of a change in
@@ -148,6 +148,10 @@ in
 
     services.forgejo = {
       enable = true;
+      # The module defaults to forgejo-lts, the long-term support series.
+      # pkgs.forgejo is the newest release series. Each new series migrates
+      # the database on its first start, and those migrations cannot be undone.
+      package = pkgs.forgejo;
 
       stateDir = "/var/lib/forgejo";
       repositoryRoot = "/var/lib/forgejo/repositories";
