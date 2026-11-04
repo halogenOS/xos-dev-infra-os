@@ -219,6 +219,11 @@ in
           UPDATE_AVATAR = true;
         };
 
+        # Forgejo stops `git grep` after 2 seconds by default, and code
+        # search in the largest repositories then fails with HTTP 500.
+        # Each code search may now run one `git grep` for up to 20 seconds.
+        "git.timeout".GREP = 20;
+
         packages.ENABLED = false;
         actions.ENABLED = false;
 
