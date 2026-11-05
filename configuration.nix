@@ -28,6 +28,7 @@ in
     ./home.nix
     ./caddy.nix
     ./forgejo.nix
+    ./repository-maintenance.nix
     ./website.nix
     ./branding
     ./legal
