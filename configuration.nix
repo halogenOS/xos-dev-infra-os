@@ -70,6 +70,14 @@ in
     };
   };
 
+  # One journal file per day, each deleted once its oldest entry is 23 days
+  # old. With 7 days of /var snapshots on top, no entry exists anywhere for
+  # more than 30 days.
+  services.journald.extraConfig = ''
+    MaxFileSec=1day
+    MaxRetentionSec=23day
+  '';
+
   system.nixos-init.enable = true;
   boot.initrd.systemd.enable = true;
 

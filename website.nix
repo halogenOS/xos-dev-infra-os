@@ -13,6 +13,8 @@ let
   port = 3001;
 
   stateDir = "/var/lib/halogenos-website";
+
+  caddyLogger = "halogenos-website";
 in
 {
   options.custom.webDomain = lib.mkOption {
@@ -42,6 +44,8 @@ in
       serviceConfig = {
         ExecStart = lib.getExe package;
         Restart = "on-failure";
+        StandardOutput = "null";
+        StandardError = "null";
 
         DynamicUser = true;
         StateDirectory = "halogenos-website";
@@ -79,17 +83,36 @@ in
       };
     };
 
+    # The site keeps no request logs. Caddy logs request errors, client address
+    # included, under the logger name of the host, so the apex gets a named
+    # logger whose errors are discarded with its access log.
+    services.caddy.globalConfig = ''
+      log ${caddyLogger}-errors {
+        include http.log.error.${caddyLogger}
+        output discard
+      }
+    '';
+
     services.caddy.virtualHosts = {
-      "${config.custom.webDomain}".extraConfig = ''
-        reverse_proxy 127.0.0.1:${toString port}
-      '';
+      "${config.custom.webDomain}" = {
+        logFormat = null;
+        extraConfig = ''
+          log ${caddyLogger} {
+            output discard
+          }
+          reverse_proxy 127.0.0.1:${toString port}
+        '';
+      };
 
       # One canonical address for the site. The redirect carries the path so a
       # link written against the www name keeps working, and it is permanent
       # because the apex is the address this site is published under.
-      "www.${config.custom.webDomain}".extraConfig = ''
-        redir https://${config.custom.webDomain}{uri} permanent
-      '';
+      "www.${config.custom.webDomain}" = {
+        logFormat = null;
+        extraConfig = ''
+          redir https://${config.custom.webDomain}{uri} permanent
+        '';
+      };
     };
   };
 }

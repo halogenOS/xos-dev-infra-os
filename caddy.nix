@@ -27,25 +27,35 @@
       # here. Upstream defaults this to true and documents the dependency.
       enableReload = false;
 
-      globalConfig = lib.mkForce ''
+      acmeCA = "https://acme.zerossl.com/v2/DV90";
+      logFormat = "level INFO";
+
+      globalConfig = ''
         admin off
-        acme_ca https://acme.zerossl.com/v2/DV90
         acme_eab {
           key_id {$EAB_KID}
           mac_key {$EAB_HMAC_KEY}
         }
-        log {
-          level INFO
-        }
       '';
 
       virtualHosts.":443" = {
+        logFormat = null;
         extraConfig = ''
           respond 421
         '';
       };
 
       virtualHosts."${config.custom.gitDomain}" = {
+        # Rolled daily and deleted 22 days after the roll, so no entry is older
+        # than 23 days. With 7 days of /var snapshots on top, no entry exists
+        # anywhere for more than 30 days.
+        logFormat = ''
+          output file ${config.services.caddy.logDir}/access-${config.custom.gitDomain}.log {
+            roll_interval 1d
+            roll_keep 23
+            roll_keep_for 22d
+          }
+        '';
         # Through Anubis, not straight to Forgejo — the challenge gate is
         # only worth anything if there is no path around it.
         extraConfig = ''
