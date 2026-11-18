@@ -149,10 +149,48 @@
         "home-manager": "home-manager",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "web-installer": "web-installer",
+        "website": "website_2"
+      }
+    },
+    "web-installer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
         "website": "website"
+      },
+      "locked": {
+        "lastModified": 1795027471,
+        "narHash": "sha256-JU+QmQ99eybWuB5KlBYElXNwoHZWecWBN86Ozed8L+c=",
+        "owner": "halogenOS",
+        "repo": "web-installer",
+        "rev": "ae6021665ac532353d93714bfa5eb0880ec3b918",
+        "type": "github"
+      },
+      "original": {
+        "owner": "halogenOS",
+        "repo": "web-installer",
+        "type": "github"
       }
     },
     "website": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789679994,
+        "narHash": "sha256-OGE+9rW5LXZSZYccHrUrWSOzSOR1dsB53EhRttfCTaQ=",
+        "owner": "halogenOS",
+        "repo": "website-2026",
+        "rev": "45a453b8e3e97119a0155feaff609b6d7a79b496",
+        "type": "github"
+      },
+      "original": {
+        "owner": "halogenOS",
+        "repo": "website-2026",
+        "type": "github"
+      }
+    },
+    "website_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"

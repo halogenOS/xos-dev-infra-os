@@ -11,4 +11,7 @@
   # The public site. Only prod serves it; int leaves custom.webDomain null, so
   # the service and its vhosts do not exist there.
   custom.webDomain = "halogenos.org";
+
+  # Only prod serves the installer; int leaves custom.installerDomain null.
+  custom.installerDomain = "install.halogenos.org";
 }

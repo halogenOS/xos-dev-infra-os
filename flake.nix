@@ -11,6 +11,10 @@
       url = "github:halogenOS/website-2026";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    web-installer = {
+      url = "github:halogenOS/web-installer";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";

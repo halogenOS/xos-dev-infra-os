@@ -30,6 +30,7 @@ in
     ./forgejo.nix
     ./repository-maintenance.nix
     ./website.nix
+    ./web-installer.nix
     ./branding
     ./legal
   ];
