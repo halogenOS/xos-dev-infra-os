@@ -3,6 +3,12 @@
   lib,
   ...
 }:
+let
+  runtimeDirectory = "caddy";
+
+  # Only the caddy user can write to the socket, and the reload runs as that user.
+  adminSocket = "/run/${runtimeDirectory}/admin.sock";
+in
 {
   options.custom = {
     zerosslEabFile = lib.mkOption {
@@ -20,18 +26,15 @@
     services.caddy = {
       enable = true;
 
-      # Coupled to `admin off` below: reloading is done through the admin API,
-      # so with it disabled `caddy reload` cannot connect and the unit fails to
-      # reload — leaving the OLD config serving while the switch reports
-      # success. Restarting is the only way a config change can take effect
-      # here. Upstream defaults this to true and documents the dependency.
-      enableReload = false;
-
       acmeCA = "https://acme.zerossl.com/v2/DV90";
       logFormat = "level INFO";
 
+      # A config change is applied by a reload through the admin API, so open
+      # connections finish on the old config. A restart would drop all of them.
+      # Connections still open after the grace period are closed.
       globalConfig = ''
-        admin off
+        admin unix/${adminSocket}
+        grace_period 10m
         acme_eab {
           key_id {$EAB_KID}
           mac_key {$EAB_HMAC_KEY}
@@ -63,6 +66,8 @@
         '';
       };
     };
+
+    systemd.services.caddy.serviceConfig.RuntimeDirectory = runtimeDirectory;
 
     systemd.services.caddy.serviceConfig.EnvironmentFile = lib.mkIf (
       config.custom.zerosslEabFile != null
