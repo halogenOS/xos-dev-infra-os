@@ -197,11 +197,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795819289,
-        "narHash": "sha256-pfaFMYdHWbr9XRxYjAqCHsfzz5oSIlwN5UW9Tx+y+e4=",
+        "lastModified": 1795819738,
+        "narHash": "sha256-AyK6kuX+rPKkDCajhZF3bp7w9feanuTV7b0uM5MI8z0=",
         "owner": "halogenOS",
         "repo": "website-2026",
-        "rev": "73f0d221af4025e18d96d3723b2a491338b85c19",
+        "rev": "e52b409168905973990307e4b8759de4918f2e1c",
         "type": "github"
       },
       "original": {
