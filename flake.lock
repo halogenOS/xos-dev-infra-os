@@ -161,11 +161,11 @@
         "website": "website"
       },
       "locked": {
-        "lastModified": 1795814828,
-        "narHash": "sha256-Oi03QxLlEaVsky+4076aRne0fThUY3dAVQ0t9IOc5Q0=",
+        "lastModified": 1795870231,
+        "narHash": "sha256-8Gw7HNUtIV4AqlsN81oqm2IH9nV6+UZ8EMdV9sCxf98=",
         "owner": "halogenOS",
         "repo": "web-installer",
-        "rev": "937b4971f471b9a4dde0abba28eea7fc9c41f60f",
+        "rev": "936e2390daf10d6875c55a8c36864f0d923fe12e",
         "type": "github"
       },
       "original": {
