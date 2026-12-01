@@ -12,6 +12,34 @@ let
   port = 3002;
 
   caddyLogger = "web-installer";
+
+  contentSecurityPolicy = lib.concatStringsSep "; " (
+    lib.concatMap (lib.mapAttrsToList (name: sources: lib.concatStringsSep " " ([ name ] ++ sources))) [
+      { default-src = [ "'none'" ]; }
+      # The installer compiles its WebAssembly module from the same origin.
+      {
+        script-src = [
+          "'self'"
+          "'wasm-unsafe-eval'"
+        ];
+      }
+      { style-src = [ "'self'" ]; }
+      { img-src = [ "'self'" ]; }
+      { font-src = [ "'self'" ]; }
+      # A release names files the page fetches from other hosts, such as the
+      # stock firmware of the phone maker.
+      {
+        connect-src = [
+          "'self'"
+          "https:"
+        ];
+      }
+      { worker-src = [ "'self'" ]; }
+      { base-uri = [ "'none'" ]; }
+      { form-action = [ "'none'" ]; }
+      { frame-ancestors = [ "'none'" ]; }
+    ]
+  );
 in
 {
   options.custom.installerDomain = lib.mkOption {
@@ -85,6 +113,8 @@ in
         log ${caddyLogger} {
           output discard
         }
+        # Deferred, so it replaces the policy the server sets on its error pages.
+        header >Content-Security-Policy "${contentSecurityPolicy}"
         reverse_proxy 127.0.0.1:${toString port} {
           flush_interval -1
         }

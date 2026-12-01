@@ -15,6 +15,41 @@ let
   stateDir = "/var/lib/halogenos-website";
 
   caddyLogger = "halogenos-website";
+
+  contentSecurityPolicy = [
+    { default-src = [ "'none'" ]; }
+    { script-src = [ "'self'" ]; }
+    { style-src = [ "'self'" ]; }
+    # The server renders per-element custom properties into `style` attributes.
+    { style-src-attr = [ "'unsafe-inline'" ]; }
+    { img-src = [ "'self'" ]; }
+    { font-src = [ "'self'" ]; }
+    { connect-src = [ "'self'" ]; }
+    { base-uri = [ "'none'" ]; }
+    { form-action = [ "'none'" ]; }
+    { frame-ancestors = [ "'none'" ]; }
+  ];
+
+  contentSecurityPolicyDirectives =
+    (pkgs.formats.json { }).generate "halogenos-website-csp-directives.json"
+      (
+        lib.concatMap (lib.mapAttrsToList (name: sources: { inherit name sources; })) contentSecurityPolicy
+      );
+
+  # Nuxt renders an import map and its runtime config into every page as
+  # inline scripts. Their hashes are taken from the pages of the pinned server
+  # at build time and added to `script-src`, so an update of the site cannot
+  # leave a stale hash behind.
+  contentSecurityPolicyHeader =
+    pkgs.runCommand "halogenos-website-csp-header" { nativeBuildInputs = [ pkgs.python3 ]; }
+      ''
+        python3 -I ${./website-csp.py} \
+          --server ${lib.getExe package} \
+          --directives ${contentSecurityPolicyDirectives} \
+          --route / \
+          --route /features \
+          --output $out
+      '';
 in
 {
   options.custom.webDomain = lib.mkOption {
@@ -100,6 +135,7 @@ in
           log ${caddyLogger} {
             output discard
           }
+          import ${contentSecurityPolicyHeader}
           reverse_proxy 127.0.0.1:${toString port}
         '';
       };
