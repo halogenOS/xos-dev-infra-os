@@ -13,11 +13,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1794759725,
-        "narHash": "sha256-HxM77iy+K89gG7AZHtw0fPQEbVoduLkzD/3QcvmSCv8=",
+        "lastModified": 1794790371,
+        "narHash": "sha256-sIO3uNqtGGQ4sWU4VqpYO5CL4nYCTKfXqduZd/6GWG4=",
         "ref": "refs/heads/main",
-        "rev": "cac87f56343abf94ad83a1f30ca6beb67a31bfb5",
-        "revCount": 508,
+        "rev": "009871c025f3b213a6ae25ad8884d370adb3f339",
+        "revCount": 513,
         "type": "git",
         "url": "https://codeberg.org/xdevs23/foundrix"
       },
@@ -33,11 +33,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794251182,
-        "narHash": "sha256-R2sZBXiOJo3HAnvTiVkbbHDJy//JMlAwUKEiPbfqPXk=",
+        "lastModified": 1796054176,
+        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6eb2d33d1d0c95a37ef6443c88e6c1686012ee8b",
+        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
         "type": "github"
       },
       "original": {
@@ -52,11 +52,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1794597451,
-        "narHash": "sha256-bUkc9dMpCFiJuuf5Efr7pnCDs5q18aA8zJah+MYZl9w=",
+        "lastModified": 1796139414,
+        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "eb3c90bd715f7a9a28719bb014f53d309ccb2fc8",
+        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
         "type": "github"
       },
       "original": {
@@ -129,11 +129,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1794756927,
-        "narHash": "sha256-IfuPcOpwC+bYvBdtUhA9hHhY7xV7k9T5LeOTZFiJB4o=",
+        "lastModified": 1796098639,
+        "narHash": "sha256-1y2szwdr6vwZPJjJIPUh8pK+OFvCTaKpjpRpqIEb+dA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "b349185bb79c7cf7ad8ea8c097931730bf473c71",
+        "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
         "type": "github"
       },
       "original": {
@@ -161,11 +161,11 @@
         "website": "website"
       },
       "locked": {
-        "lastModified": 1796082686,
-        "narHash": "sha256-6VM4ZMkb0b8a8oIu6mgdk8m9eNpQg9HDNWWiLvTqoBc=",
+        "lastModified": 1796225208,
+        "narHash": "sha256-HKAjb8ABnUHfsJqQPyK5Biwk53F1JCFFX5UXHd7H2+k=",
         "owner": "halogenOS",
         "repo": "web-installer",
-        "rev": "f04946359e4a20b0eb2d03e954ecf2876bc2656b",
+        "rev": "91c052715b76680669c0929dc645569682ec0c8e",
         "type": "github"
       },
       "original": {
